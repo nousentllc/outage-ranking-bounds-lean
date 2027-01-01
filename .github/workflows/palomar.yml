@@ -1,0 +1,17 @@
+name: Palomar mechanical preflight
+on:
+  push:
+    branches: [palomar-preflight]
+permissions:
+  contents: read
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: nousentllc/outage-ranking-bounds-lean
+      commit: dd7435a5cac2bb2f20d4b091d9a5ba915cc2499a
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: dd7435a5cac2
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
