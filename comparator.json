@@ -1,0 +1,35 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Support22.affine",
+    "Support22.cover",
+    "Support22.kernelCriterion",
+    "Support22.nested",
+    "Support22.dominate",
+    "Support22.negative",
+    "Support22.leftAffine",
+    "Support22.matchedPrice",
+    "Support22.dualSign",
+    "Extension23.zeroExtension",
+    "Extension23.extendWithSlack",
+    "Extension23.exchange",
+    "Extension23.leastSlack",
+    "Extension23.massPenalty",
+    "Extension23.necessaryMass",
+    "Radius24.balance",
+    "Radius24.halfL1",
+    "Radius24.hinge",
+    "Radius24.priceBound",
+    "Radius24.strictMix",
+    "Radius24.radius",
+    "Radius24.mixCost"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,85 @@
+Support22.affine {A : Type} (xs : List A) (f p d : A → Int) (k : Int) :
+  (Support22.dot xs f fun i => k * p i + d i) = k * Support22.dot xs f p + Support22.dot xs f d
+'Support22.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Support22.cover {A : Type} (xs : List A) (p d : A → Int) (hp : ∀ (i : A), i ∈ xs → 0 < p i) :
+  ∃ k, 0 < k ∧ ∀ (i : A), i ∈ xs → 0 ≤ k * p i + d i
+'Support22.cover' depends on axioms: [propext, Quot.sound]
+Support22.kernelCriterion {A R : Type} (xs : List A) (M : R → A → Int) (p f : A → Int)
+  (hp : ∀ (i : A), i ∈ xs → 0 < p i) :
+  Support22.fixed xs M p f ↔ ∀ (d : A → Int), (∀ (r : R), Support22.dot xs (M r) d = 0) → Support22.dot xs f d = 0
+'Support22.kernelCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Support22.nested {Q : Type} (coarse fine : Q → Prop) (score : Q → Int) (u : Int) (sub : ∀ (q : Q), fine q → coarse q)
+  (bound : ∀ (q : Q), coarse q → score q ≤ u) (q : Q) : fine q → score q ≤ u
+'Support22.nested' does not depend on any axioms
+Support22.dominate {A : Type} (xs : List A) (q f g : A → Int) (hq : ∀ (i : A), i ∈ xs → 0 ≤ q i)
+  (hg : ∀ (i : A), i ∈ xs → f i ≤ g i) : Support22.dot xs f q ≤ Support22.dot xs g q
+'Support22.dominate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Support22.negative {A : Type} (xs : List A) (p q f price : A → Int) (hq : ∀ (i : A), i ∈ xs → 0 ≤ q i)
+  (bound : ∀ (i : A), i ∈ xs → f i ≤ price i) (same : Support22.dot xs price q = Support22.dot xs price p)
+  (strict : Support22.dot xs price p < 0) : Support22.dot xs f q < 0
+'Support22.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Support22.leftAffine {A : Type} (xs : List A) (f g q : A → Int) (k : Int) :
+  Support22.dot xs (fun i => k * f i + g i) q = k * Support22.dot xs f q + Support22.dot xs g q
+'Support22.leftAffine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Support22.matchedPrice {A R : Type} (xs : List A) (p q : A → Int) (M : R → A → Int) (w : R → Int) (rows : List R)
+  (same : ∀ (r : R), r ∈ rows → Support22.dot xs (M r) q = Support22.dot xs (M r) p) :
+  Support22.dot xs (Support22.price M w rows) q = Support22.dot xs (Support22.price M w rows) p
+'Support22.matchedPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Support22.dualSign {A R : Type} (xs : List A) (p q f : A → Int) (M : R → A → Int) (w : R → Int) (rows : List R)
+  (hq : ∀ (i : A), i ∈ xs → 0 ≤ q i) (same : ∀ (r : R), r ∈ rows → Support22.dot xs (M r) q = Support22.dot xs (M r) p)
+  (upper : ∀ (i : A), i ∈ xs → f i ≤ Support22.price M w rows i)
+  (strict : Support22.dot xs (Support22.price M w rows) p < 0) : Support22.dot xs f q < 0
+'Support22.dualSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension23.zeroExtension {A : Type} (old fresh : List A) (p f : A → Int) (hz : ∀ (i : A), i ∈ fresh → p i = 0) :
+  Support22.dot (old ++ fresh) f p = Support22.dot old f p
+'Extension23.zeroExtension' depends on axioms: [propext]
+Extension23.extendWithSlack {A R : Type} (old fresh : List A) (p q f : A → Int) (M : R → A → Int) (w : R → Int)
+  (rows : List R) (e : Int) (hz : ∀ (i : A), i ∈ fresh → p i = 0) (hq : ∀ (i : A), i ∈ old ++ fresh → 0 ≤ q i)
+  (same : ∀ (r : R), r ∈ rows → Support22.dot (old ++ fresh) (M r) q = Support22.dot old (M r) p)
+  (mass : Support22.dot (old ++ fresh) (fun x => 1) q = Support22.dot old (fun x => 1) p)
+  (base : ∀ (i : A), i ∈ old → f i ≤ Support22.price M w rows i)
+  (add : ∀ (i : A), i ∈ fresh → f i ≤ e + Support22.price M w rows i) (he : 0 ≤ e)
+  (strict : e * Support22.dot old (fun x => 1) p + Support22.dot old (Support22.price M w rows) p < 0) :
+  Support22.dot (old ++ fresh) f q < 0
+'Extension23.extendWithSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension23.exchange {A K : Type} (u : A → Int) (v : K → Int) (a b : A) (i j k l : K) (hi : k = i) (hj : l = j) :
+  u b + v k + (u a + v l) = u a + v i + (u b + v j)
+'Extension23.exchange' depends on axioms: [propext, Quot.sound]
+Extension23.leastSlack {A : Type} (xs : List A) (f g : A → Int) (e : Int) (upper : ∀ (i : A), i ∈ xs → f i ≤ e + g i)
+  (tight : e = 0 ∨ ∃ i, i ∈ xs ∧ f i = e + g i) (t : Int) : 0 ≤ t → ((∀ (i : A), i ∈ xs → f i ≤ t + g i) ↔ e ≤ t)
+'Extension23.leastSlack' depends on axioms: [propext, Quot.sound]
+Extension23.massPenalty {A : Type} (old fresh : List A) (q f g : A → Int) (e cap : Int)
+  (hq : ∀ (i : A), i ∈ old ++ fresh → 0 ≤ q i) (base : ∀ (i : A), i ∈ old → f i ≤ g i)
+  (add : ∀ (i : A), i ∈ fresh → f i ≤ e + g i) (he : 0 ≤ e) (limit : Support22.dot fresh (fun x => 1) q ≤ cap) :
+  Support22.dot (old ++ fresh) f q ≤ Support22.dot (old ++ fresh) g q + e * cap
+'Extension23.massPenalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension23.necessaryMass {A : Type} (old fresh : List A) (q f g : A → Int) (e cost : Int)
+  (hq : ∀ (i : A), i ∈ old ++ fresh → 0 ≤ q i) (base : ∀ (i : A), i ∈ old → f i ≤ g i)
+  (add : ∀ (i : A), i ∈ fresh → f i ≤ e + g i) (he : 0 ≤ e) (priceBound : Support22.dot (old ++ fresh) g q ≤ -cost)
+  (contact : 0 ≤ Support22.dot (old ++ fresh) f q) : cost ≤ e * Support22.dot fresh (fun x => 1) q
+'Extension23.necessaryMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radius24.balance {A : Type} (xs : List A) (p q : A → Int) :
+  Radius24.moved xs p q - Radius24.moved xs q p = Support22.dot xs (fun x => 1) q - Support22.dot xs (fun x => 1) p
+'Radius24.balance' depends on axioms: [propext, Quot.sound]
+Radius24.halfL1 {A : Type} (xs : List A) (p q : A → Int)
+  (mass : Support22.dot xs (fun x => 1) q = Support22.dot xs (fun x => 1) p) :
+  2 * Radius24.moved xs p q = (List.map (fun i => ↑(q i - p i).natAbs) xs).sum
+'Radius24.halfL1' depends on axioms: [propext, Quot.sound]
+Radius24.hinge (u v w k : Int) (_hu : 0 ≤ u) (hv : 0 ≤ v) (hk : 0 ≤ k) (hw : -k ≤ w) :
+  -(k * max (v - u) 0) ≤ w * v + max (-w) 0 * u
+'Radius24.hinge' depends on axioms: [propext, Quot.sound]
+Radius24.priceBound {A : Type} (xs : List A) (p q w : A → Int) (k : Int) (hp : ∀ (i : A), i ∈ xs → 0 ≤ p i)
+  (hq : ∀ (i : A), i ∈ xs → 0 ≤ q i) (hk : 0 ≤ k) (hw : ∀ (i : A), i ∈ xs → -k ≤ w i) :
+  -(k * Radius24.moved xs p q) ≤ Support22.dot xs w q + Support22.dot xs (fun i => max (-w i) 0) p
+'Radius24.priceBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radius24.strictMix (x y target k : Int) (hx : target ≤ x) (hy : target < y) (hk : 0 ≤ k) : (k + 1) * target < k * x + y
+'Radius24.strictMix' depends on axioms: [propext, Quot.sound]
+Radius24.radius {A : Type} (xs : List A) (p q w : A → Int) (k bound : Int) (hp : ∀ (i : A), i ∈ xs → 0 ≤ p i)
+  (hq : ∀ (i : A), i ∈ xs → 0 ≤ q i) (hk : 0 ≤ k) (hw : ∀ (i : A), i ∈ xs → -k ≤ w i)
+  (report : Support22.dot xs w q ≤ bound) :
+  -bound - Support22.dot xs (fun i => max (-w i) 0) p ≤ k * Radius24.moved xs p q
+'Radius24.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radius24.mixCost {A : Type} (xs : List A) (p q r : A → Int) (k : Int) (hk : 0 ≤ k) :
+  (Radius24.moved xs (fun i => (k + 1) * p i) fun i => k * q i + r i) ≤
+    k * Radius24.moved xs p q + Radius24.moved xs p r
+'Radius24.mixCost' depends on axioms: [propext, Classical.choice, Quot.sound]

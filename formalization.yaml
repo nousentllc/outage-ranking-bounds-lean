@@ -1,0 +1,181 @@
+version: v0.4
+project:
+  name: Support extension and integer ranking bounds
+  description: For integer weights on finite lists, a kernel criterion characterizes when scaled reports fix a score.
+    Price bounds control its sign under support expansion, give necessary mass for a reversal and bound directed
+    mass changes under mixing.
+  authors:
+  - Justin Candler
+  license: CC-BY-4.0
+  responsible_maintainers:
+  - Justin Candler
+classification:
+  arxiv:
+  - math.OC
+  msc2020:
+  - 90C05
+  - 62H17
+sources:
+- title: When do outage records identify the better transmission upgrade?
+  authors:
+  - Justin Candler
+  id: 10.5281/zenodo.25832356
+  type: paper
+  location: Version 1.1, Appendix B.1, integer support and pricing arguments
+  relationship: formalizes
+  license: CC-BY-4.0
+related_formalizations:
+- id: https://hexagonmath.org/abs/2612.13252v1
+  relationship: adapts
+  note: Adapted from the published Lean companion. Source location is Lean/02-ranking, Support22, Extension23 and
+    Radius24.
+status:
+  scope: The results use integer weights and finite lists. Each price or feasibility assumption appears in the theorem
+    type. These results do not estimate a physical outage distribution or certify the empirical minimum shift.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI ChatGPT
+    - OpenAI GPT-6 in Codex
+    framework: Lean 4.36.0 and Std
+    tool_setup: OpenAI Codex adapted existing proofs into a module pair and ran the local Lean Comparator and replay
+      checks.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: local Mac and hosted AI inference
+    prompting_notes: Identify formal results associated with the Hexagon paper and test the correspondence of proof
+      and statement.
+  spend_usd: not tracked
+  notes: AI-assisted adaptation of the published Lean supplement.
+fidelity:
+  divergences: The results use integer weights and finite lists. Each price or feasibility assumption appears in
+    the theorem type. These results do not estimate a physical outage distribution or certify the empirical minimum
+    shift.
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: Local automated checks. Challenge and solution share source lineage. Independent human assessment of the
+    correspondence to the application remains open.
+alignment:
+  statements:
+  - source: Appendix B.1, integer support and pricing arguments
+    lean: Support22.affine
+    module: Solution
+    status: proved
+    note: Taking a dot product commutes with scaling the baseline and adding a direction.
+  - source: Appendix B.1, integer support and pricing arguments
+    lean: Support22.cover
+    module: Solution
+    status: proved
+    note: On a finite list, scaling a strictly positive baseline enough covers any signed perturbation.
+  - source: Appendix B.1, integer support and pricing arguments
+    lean: Support22.kernelCriterion
+    module: Solution
+    status: proved
+    note: For a positive integer baseline, constancy under all positive integer scalings is equivalent to annihilating
+      directions invisible to every row.
+  - source: Appendix B.1, integer support and pricing arguments
+    lean: Support22.nested
+    module: Solution
+    status: proved
+    note: An upper bound survives restriction to a smaller feasible set.
+  - source: Appendix B.1, integer support and pricing arguments
+    lean: Support22.dominate
+    module: Solution
+    status: proved
+    note: Pointwise dominance implies dominance after weighting by a nonnegative vector.
+  - source: Appendix B.1, integer support and pricing arguments
+    lean: Support22.negative
+    module: Solution
+    status: proved
+    note: A matched strictly negative price that dominates the score ensures a negative score.
+  - source: Appendix B.1, integer support and pricing arguments
+    lean: Support22.leftAffine
+    module: Solution
+    status: proved
+    note: A weighted sum is linear in the score argument.
+  - source: Appendix B.1, integer support and pricing arguments
+    lean: Support22.matchedPrice
+    module: Solution
+    status: proved
+    note: Matching listed rows preserves their weighted price.
+  - source: Appendix B.1, integer support and pricing arguments
+    lean: Support22.dualSign
+    module: Solution
+    status: proved
+    note: A price assembled from matched rows gives a negative ranking under pointwise dominance and strict baseline
+      negativity.
+  - source: Appendix B.1, integer support and pricing arguments
+    lean: Extension23.zeroExtension
+    module: Solution
+    status: proved
+    note: Zero baseline mass on the added list preserves the baseline dot product.
+  - source: Appendix B.1, integer support and pricing arguments
+    lean: Extension23.extendWithSlack
+    module: Solution
+    status: proved
+    note: An enlarged list preserves the negative ranking when the old price absorbs the uniform slack times total
+      mass and the rows and mass match.
+  - source: Appendix B.1, integer support and pricing arguments
+    lean: Extension23.exchange
+    module: Solution
+    status: proved
+    note: Swapping the first arguments preserves a separable sum when the two second arguments are fixed as specified.
+  - source: Appendix B.1, integer support and pricing arguments
+    lean: Extension23.leastSlack
+    module: Solution
+    status: proved
+    note: A tight upper slack characterizes feasible nonnegative allowances.
+  - source: Appendix B.1, integer support and pricing arguments
+    lean: Extension23.massPenalty
+    module: Solution
+    status: proved
+    note: A cap on added mass limits the excess score by slack times that cap.
+  - source: Appendix B.1, integer support and pricing arguments
+    lean: Extension23.necessaryMass
+    module: Solution
+    status: proved
+    note: Reaching zero requires slack times fresh mass to cover the stated cost.
+  - source: Appendix B.1, integer support and pricing arguments
+    lean: Radius24.balance
+    module: Solution
+    status: proved
+    note: The difference between the two directed moved masses equals the total mass difference.
+  - source: Appendix B.1, integer support and pricing arguments
+    lean: Radius24.halfL1
+    module: Solution
+    status: proved
+    note: With balanced total mass, twice the moved mass equals the sum of absolute changes.
+  - source: Appendix B.1, integer support and pricing arguments
+    lean: Radius24.hinge
+    module: Solution
+    status: proved
+    note: A pointwise hinge inequality bounds the loss using a lower price limit.
+  - source: Appendix B.1, integer support and pricing arguments
+    lean: Radius24.priceBound
+    module: Solution
+    status: proved
+    note: Summing the hinge inequality gives a price bound on moved mass.
+  - source: Appendix B.1, integer support and pricing arguments
+    lean: Radius24.strictMix
+    module: Solution
+    status: proved
+    note: Mixing one strict improvement with a weak improvement preserves strictness at the specified scaling.
+  - source: Appendix B.1, integer support and pricing arguments
+    lean: Radius24.radius
+    module: Solution
+    status: proved
+    note: The reported upper price bound and pointwise lower limit imply a lower bound on scaled moved mass.
+  - source: Appendix B.1, integer support and pricing arguments
+    lean: Radius24.mixCost
+    module: Solution
+    status: proved
+    note: The moved mass of the stated integer mixture is at most the scaled sum of its component moves.

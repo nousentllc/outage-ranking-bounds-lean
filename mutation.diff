@@ -1,0 +1,11 @@
+--- Challenge.lean	2027-01-01 01:43:53
++++ Changed.lean	2027-01-01 01:44:17
+@@ -131,7 +131,7 @@
+     (hp : ∀ i ∈ xs, 0 ≤ p i) (hq : ∀ i ∈ xs, 0 ≤ q i)
+     (hk : 0 ≤ k) (hw : ∀ i ∈ xs, -k ≤ w i)
+     (report : dot xs w q ≤ bound) :
+-    -bound - dot xs (fun i => max (-w i) 0) p ≤ k * moved xs p q := by sorry
++    -bound - dot xs (fun i => max (-w i) 0) p < k * moved xs p q := by sorry
+ 
+ theorem mixCost (xs : List A) (p q r : A → Int) (k : Int) (hk : 0 ≤ k) :
+     moved xs (fun i => (k+1)*p i) (fun i => k*q i+r i) ≤
